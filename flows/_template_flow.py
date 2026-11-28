@@ -15,7 +15,6 @@ from typing import Literal
 import structlog
 from crewai.flow.flow import Flow, listen, router, start
 from crewai.flow.persistence import persist
-from pydantic import BaseModel
 
 from foundation.control import ensure_not_cancelled
 from foundation.llm import build_llm

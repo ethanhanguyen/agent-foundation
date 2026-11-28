@@ -60,6 +60,13 @@ class Settings(BaseSettings):
     # Human approvals (admin-gated HITL)
     approval_poll_interval_seconds: float = 2.0
     approval_timeout_seconds: float = 3600.0
+    # Optional Slack ping when an approval gate opens (empty = off)
+    slack_webhook_url: str = ""
+
+    # Model tiers (cost routing): cheap models for volume steps, strong for judgment.
+    # Empty string falls back to llm_model so a single-model setup stays one-knob.
+    model_fast: str = ""
+    model_strong: str = ""
 
     # Admin console
     admin_host: str = "127.0.0.1"

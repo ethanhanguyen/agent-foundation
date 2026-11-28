@@ -78,6 +78,8 @@ All of this is one code path (`src/foundation/llm.py`) verified by
 | `mcp/` | Curated MCP server catalog + healthcheck |
 | `crews/` | JSON-first crews (`crew.jsonc` + `agents/*.jsonc`) |
 | `flows/` | Flow orchestration (state, routing, persistence, HITL) |
+| `skills/` | Markdown procedures injected into agents (`skills=[]`) |
+| `knowledge/` | RAG fact sources (`knowledge_sources=[]`) |
 | `admin/` | Admin console: runs, failures, approvals, kill-switch |
 | `tests/` | Offline tests — no LLM or network in CI |
 | `docs/` | Guides for every stage from first run to production |
@@ -98,10 +100,10 @@ All of this is one code path (`src/foundation/llm.py`) verified by
 
 ## Scenario → scaffold
 
-Sixteen documented real-world patterns, each mapped to the exact file to copy —
-research→report crews, resumable flows, approval gates, fan-out/fan-in,
-scheduled jobs, webhooks, batch processing, cost routing, and more. Start at
-[docs/SCENARIOS.md](docs/SCENARIOS.md).
+Sixteen core patterns plus three pipeline patterns (rows 17–19), each mapped to
+the exact file to copy — research→report crews, resumable flows, approval gates,
+fan-out/fan-in, scheduled jobs, webhooks, batch processing, cost routing, and
+more. Start at [docs/SCENARIOS.md](docs/SCENARIOS.md).
 
 ## Deployment
 
@@ -117,7 +119,7 @@ reverse proxy in front of the admin API. Details: [docs/MONITORING.md](docs/MONI
 ## Development
 
 ```bash
-uv run pytest                    # 31 offline tests
+uv run pytest                    # 41 offline tests
 uv run ruff check src tools admin tests
 uv run mypy src
 ```

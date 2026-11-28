@@ -19,14 +19,27 @@ from foundation.settings import get_settings
 log = structlog.get_logger(__name__)
 
 
-def build_llm(model: str | None = None, temperature: float | None = None) -> LLM:
+def build_llm(
+    model: str | None = None, temperature: float | None = None, tier: str | None = None
+) -> LLM:
     """Build an LLM from central settings.
 
     Override per call site only when a step genuinely needs a different model
     (cost routing); otherwise all agents/flows inherit AF_LLM_MODEL.
+
+    `tier` selects the configured cost tier: "fast" (AF_MODEL_FAST) for volume
+    steps, "strong" (AF_MODEL_STRONG) for judgment steps. An unset tier setting
+    falls back to AF_LLM_MODEL, so a single-model setup stays one-knob.
     """
     settings = get_settings()
-    resolved_model = model or settings.llm_model
+    resolved_model = model
+    if tier is not None and model is None:
+        tiered = {"fast": settings.model_fast, "strong": settings.model_strong}.get(tier)
+        if tiered is None:
+            raise ValueError(f"Unknown model tier '{tier}': use 'fast' or 'strong'")
+        resolved_model = tiered or settings.llm_model
+        log.debug("llm_tier_resolved", tier=tier, model=resolved_model)
+    resolved_model = resolved_model or settings.llm_model
     is_openrouter_native = resolved_model.startswith("openrouter/")
     kwargs: dict[str, object] = {"temperature": temperature}
     if temperature is None:

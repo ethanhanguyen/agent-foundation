@@ -69,6 +69,30 @@ _STATUS_FAILED = "failed"
 _STATUS_CANCELLED = "cancelled"
 
 
+def _notify_gate_slack(run_id: str | None, question: str, approval_id: str) -> None:
+    """Optional Slack ping when an approval gate opens (AF_SLACK_WEBHOOK_URL).
+
+    Notification failures are logged warnings — they never block the gate.
+    """
+    import json as _json
+    import urllib.request
+
+    webhook = get_settings().slack_webhook_url
+    if not webhook:
+        return
+    payload = _json.dumps(
+        {"text": f"⏸ Approval needed ({approval_id}) run {run_id}: {question}"}
+    )
+    request = urllib.request.Request(
+        webhook, data=payload.encode(), headers={"Content-Type": "application/json"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=10) as response:
+            log.info("gate_slack_notified", approval_id=approval_id, status=response.status)
+    except Exception as error:  # noqa: BLE001 — notification failure never blocks the gate
+        log.warning("gate_slack_notify_failed", approval_id=approval_id, error=str(error))
+
+
 class EventRecorder:
     """SQLite-backed recorder + approval queue. Thread-safe, stdlib only."""
 
@@ -171,6 +195,7 @@ class EventRecorder:
             )
             self._conn.commit()
         log.warning("approval_requested", approval_id=approval_id, run_id=run_id, question=question)
+        _notify_gate_slack(run_id, question, approval_id)
         return approval_id
 
     def decide_approval(self, approval_id: str, decision: str, note: str | None = None) -> bool:

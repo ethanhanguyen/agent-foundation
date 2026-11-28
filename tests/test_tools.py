@@ -47,6 +47,31 @@ def test_tool_returns_failure_for_dead_endpoint() -> None:
     assert result.retryable is True
 
 
+def test_store_roundtrip() -> None:
+    from tools.store import StoreTool, store_get, store_list, store_set
+
+    store_set("test:key1", "value1")
+    store_set("test:key2", "value2")
+    assert store_get("test:key1") == "value1"
+    assert "test:key1" in store_list("test:")
+    tool = StoreTool()
+    got = tool._run(action="get", key="test:key1")
+    assert got.ok and got.value == "value1"
+    missing = tool._run(action="get", key="test:nope")
+    assert not missing.ok
+    listed = tool._run(action="list", namespace="test:")
+    assert set(listed.keys) >= {"test:key1", "test:key2"}
+
+
+def test_build_llm_tier_validation() -> None:
+    import pytest
+
+    from foundation.llm import build_llm
+
+    with pytest.raises(ValueError):
+        build_llm(tier="bogus")
+
+
 def test_tool_cache_only_success() -> None:
     from tools.template import HttpRequestResult, _http_cache_function
 

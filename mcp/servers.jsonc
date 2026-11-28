@@ -74,6 +74,31 @@
       "env": { "SLACK_BOT_TOKEN": "", "SLACK_TEAM_ID": "" },
       "description": "Post messages, read channels (official Slack MCP)",
       "enabled": false
+    },
+    {
+      "name": "linkedin",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "linkedin-mcp-server"],
+      "env": { "LINKEDIN_ACCESS_TOKEN": "" },
+      "description": "LinkedIn company page + profile via official REST API (agent-driven posting, drafts)",
+      "enabled": false
+    },
+    {
+      "name": "buffer",
+      "transport": "streamable-http",
+      "url": "",
+      "env": { "BUFFER_ACCESS_TOKEN": "" },
+      "description": "Multi-channel social scheduling (LinkedIn/X/Facebook) via Buffer",
+      "enabled": false
+    },
+    {
+      "name": "resend",
+      "transport": "streamable-http",
+      "url": "",
+      "env": { "RESEND_API_KEY": "" },
+      "description": "Transactional/newsletter email sending via Resend",
+      "enabled": false
     }
   ]
 }

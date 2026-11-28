@@ -28,6 +28,9 @@ Why MCP wins for external systems:
 | **postgres** (Anthropic ref) | SQL access to a Postgres DB | Data-backed crews (reporting, analytics) without custom SQL tools |
 | **memory** (Anthropic ref) | Persistent knowledge graph across sessions | Long-lived agents that remember prior runs |
 | **slack** (official) | Post/read Slack messages | The "act on the result" step of real workflows |
+| **linkedin** | Company page/profile posting via LinkedIn's official REST API | Organic publishing from agents; no ToS gray zone |
+| **buffer** | Multi-channel social scheduling (LinkedIn/X/Facebook) | One scheduling surface for the capture-and-schedule pattern |
+| **resend** | Transactional/newsletter email sending | The email leg of distribution workflows |
 
 Also worth knowing: **fastmcp** (Python framework, 28k+ stars) — when no
 catalog server fits, write one MCP server instead of N scattered custom tools.

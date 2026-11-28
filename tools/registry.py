@@ -84,6 +84,7 @@ def coverage_report(referenced: set[str]) -> dict[str, list[str]]:
 
 # Import side-effect registrations. Keep alphabetical; add new tool modules here.
 # (These imports run the module bodies, which call register().)
+from tools import store as _store
 from tools import template as _template
 
-_ = _template
+_ = (_store, _template)

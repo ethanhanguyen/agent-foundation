@@ -43,6 +43,12 @@
   (never cache failures; CrewAI's cache manager handles reuse).
 - **Retries** — HTTP goes through `foundation.io.http.request`
   (timeout/attempts/backoff from settings). Never hand-roll a retry loop.
+- **Bounded regeneration** — when generated output must pass a quality bar,
+  route: pass → next stage; fail & attempts < cap → retry with the verdict as
+  corrective context; fail at cap → flag for a human. Never unbounded loops.
+  See `docs/SCENARIOS.md` row 18.
+- **Cost tiers** — `build_llm(tier="fast")` for volume steps, `tier="strong"`
+  for judgment steps (settings-driven; falls back to `AF_LLM_MODEL`).
 - **Cancellation** — long steps call `ensure_not_cancelled(run_id)`; the admin
   kill-switch sets the flag.
 

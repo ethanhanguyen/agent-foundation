@@ -12,7 +12,8 @@ here must follow these rules. Read `docs/PATTERNS.md` first for architecture,
 | Role-based autonomous collaboration | Crew (JSON-first: `crews/<name>/crew.jsonc` + `agents/*.jsonc`) |
 | Business logic, branching, state, retries | Flow (`flows/`), crews embedded via `load_crew` |
 | Agent must DO something external | Tool (`custom:<name>` from registry) or MCP server |
-| Agent must KNOW something | `skills=[]` (procedures) or `knowledge_sources=[]` (facts) |
+| Agent must KNOW something | `skills=[]` (procedures — see `skills/_template_skill.md`) or `knowledge_sources=[]` (facts — see `knowledge/_template_knowledge.md`) |
+| Flow needs durable scratch state | `tools/store.py` (`store_set/get/list` + `custom:store`) |
 
 **Tool vs MCP:** custom `BaseTool` only for app-specific logic. Known external
 systems (GitHub, Slack, Postgres, browser, search) → MCP from `mcp/servers.jsonc`.

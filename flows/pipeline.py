@@ -7,10 +7,11 @@ Data flow (all validated):
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import structlog
 from crewai.flow.flow import Flow, listen, start
 from crewai.flow.persistence import persist
-from pathlib import Path
 
 from foundation.control import ensure_not_cancelled
 from foundation.llm import build_llm

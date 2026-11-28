@@ -29,6 +29,9 @@ that file by `tests/test_docs_sync.py` — if you add a setting, add a row.
 | `AF_CREWAI_TRACE_MAX_BYTES` | int | `8388608` | CrewAI trace buffer byte cap (8 MiB) |
 | `AF_APPROVAL_POLL_INTERVAL_SECONDS` | float | `2.0` | Poll rate while waiting on an admin decision |
 | `AF_APPROVAL_TIMEOUT_SECONDS` | float | `3600.0` | Give up on approvals after this long |
+| `AF_SLACK_WEBHOOK_URL` | str | `""` | Optional Slack ping when an approval gate opens |
+| `AF_MODEL_FAST` | str | `""` | Cost tier for volume steps (`build_llm(tier="fast")`); empty → `AF_LLM_MODEL` |
+| `AF_MODEL_STRONG` | str | `""` | Cost tier for judgment steps (`build_llm(tier="strong")`); empty → `AF_LLM_MODEL` |
 | `AF_ADMIN_HOST` | str | `127.0.0.1` | Admin API bind address |
 | `AF_ADMIN_PORT` | int | `8600` | Admin API port |
 | `AF_REQUIRED_ENV_KEYS` | list | `[]` | JSON list of env vars that must exist before kickoff |

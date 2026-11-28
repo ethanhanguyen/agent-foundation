@@ -21,6 +21,9 @@ copy. A builder picks a row, copies the scaffold, edits — no design from scrat
 | 14 | Cost control | model routing per step | `flows/_template_flow.py::regenerate` | per-call `build_llm(model=...)` |
 | 15 | Machine-readable output | typed outputs | `foundation/state.py` + `tools/template.py` | `output_pydantic`, Pydantic tool results |
 | 16 | Batch over many inputs | `kickoff_for_each` | docs/PATTERNS.md | per-item metrics, isolated state |
+| 17 | Staged multi-crew pipeline | crews chained by contracts in one flow | `flows/pipeline.py` + `foundation/state.py` | crew output parsed into a Pydantic contract per stage |
+| 18 | Bounded regeneration (quality gate) | `@router` + verdict-as-context retries | `flows/_template_flow.py::regenerate` | retry prompt carries the failure verdict; escalate at cap |
+| 19 | Durable scratch state for flows | generic store tool | `tools/store.py` | namespaced keys, `store_set/get/list` helpers |
 
 ## Adding a new scenario
 
