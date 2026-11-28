@@ -1,0 +1,17 @@
+.env
+.venv/
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+output/
+*.html
+!admin/ui/index.html

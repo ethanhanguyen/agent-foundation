@@ -1,0 +1,18 @@
+{
+  // crew name must match this folder name
+  "name": "template_crew",
+  "agents": ["researcher"],
+  "tasks": [
+    {
+      "name": "summarize_page",
+      "description": "Fetch the page at {url} using your http_request tool. Summarize what the page contains in at most 5 bullet points.",
+      "expected_output": "A 5-bullet-point summary of the page content.",
+      "agent": "researcher"
+    }
+  ],
+  "process": "sequential",
+  "verbose": true,
+  "inputs": {
+    "url": "https://example.com"
+  }
+}

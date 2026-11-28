@@ -1,0 +1,33 @@
+# Local observability stack. `docker compose up -d` then open:
+#   Jaeger UI:   http://localhost:16686   (traces)
+#   Admin UI:    http://localhost:8600    (runs, failures, approvals, kill-switch)
+# Set in .env: AF_OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318/v1/traces
+#
+# For self-hosted Langfuse instead of Jaeger, see docs/MONITORING.md — the app
+# only needs a different AF_OTEL_EXPORTER_OTLP_ENDPOINT value, no code change.
+services:
+  jaeger:
+    image: jaegertracing/all-in-one:1.62
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686" # UI
+      - "4318:4318" # OTLP/HTTP
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:14269/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  admin:
+    build: .
+    env_file: .env
+    environment:
+      AF_OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8600:8600"
+    depends_on:
+      jaeger:
+        condition: service_healthy

@@ -1,0 +1,79 @@
+{
+  // MCP server catalog. Agents reference servers by name via mcps=["name"] or
+  // by URL. Entries are validated by `foundation validate` / `healthcheck-mcp`.
+  // transport: "sse" | "streamable-http" | "stdio"
+  // Only enable servers you actually use — each one is a supply-chain surface.
+  "servers": [
+    {
+      "name": "filesystem",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./knowledge"],
+      "description": "Sandboxed local file access scoped to ./knowledge",
+      "enabled": false
+    },
+    {
+      "name": "github",
+      "transport": "streamable-http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "" },
+      "description": "Official GitHub: repos, PRs, issues, code search",
+      "enabled": false
+    },
+    {
+      "name": "playwright",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "description": "Real-browser automation: JS-heavy sites, web app QA",
+      "enabled": false
+    },
+    {
+      "name": "context7",
+      "transport": "streamable-http",
+      "url": "https://mcp.context7.com/mcp",
+      "description": "Up-to-date library documentation on demand",
+      "enabled": false
+    },
+    {
+      "name": "firecrawl",
+      "transport": "streamable-http",
+      "url": "https://mcp.firecrawl.dev/v2/mcp",
+      "env": { "FIRECRAWL_API_KEY": "" },
+      "description": "Scrape/crawl websites into clean markdown",
+      "enabled": false
+    },
+    {
+      "name": "brave-search",
+      "transport": "streamable-http",
+      "url": "https://api.search.brave.com/mcp/web/search",
+      "env": { "BRAVE_API_KEY": "" },
+      "description": "Web search without per-query LLM cost",
+      "enabled": false
+    },
+    {
+      "name": "postgres",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL}"],
+      "description": "Read-only SQL access for data-backed crews",
+      "enabled": false
+    },
+    {
+      "name": "memory",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "description": "Persistent knowledge graph across sessions",
+      "enabled": false
+    },
+    {
+      "name": "slack",
+      "transport": "streamable-http",
+      "url": "",
+      "env": { "SLACK_BOT_TOKEN": "", "SLACK_TEAM_ID": "" },
+      "description": "Post messages, read channels (official Slack MCP)",
+      "enabled": false
+    }
+  ]
+}

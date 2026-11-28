@@ -1,0 +1,25 @@
+{
+  "name": "research_crew",
+  "agents": ["researcher", "reporter"],
+  "tasks": [
+    {
+      "name": "research_task",
+      "description": "Research the topic '{topic}'. Find up to {max_items} recent, relevant facts about it. Cite the source URL for every fact.",
+      "expected_output": "A numbered list of facts, each with its source URL on the same line.",
+      "agent": "researcher"
+    },
+    {
+      "name": "report_task",
+      "description": "Review the research findings and write a concise report on '{topic}'. Organize the facts under clear section headings and flag anything low-confidence.",
+      "expected_output": "A markdown report with a title, a one-paragraph summary, and sections per finding.",
+      "agent": "reporter",
+      "context": ["research_task"]
+    }
+  ],
+  "process": "sequential",
+  "verbose": true,
+  "inputs": {
+    "topic": "AI Agents",
+    "max_items": 5
+  }
+}
