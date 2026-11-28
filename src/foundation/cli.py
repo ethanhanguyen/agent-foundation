@@ -65,8 +65,11 @@ def cmd_run_crew(args: argparse.Namespace) -> int:
     try:
         from crewai.project import load_crew
 
+        from foundation.llm import wire_crew_llm
+
         with kickoff_span("crew", name):
             crew, default_inputs = load_crew(crew_path)
+            wire_crew_llm(crew)
             result = crew.kickoff(inputs={**default_inputs, **inputs})
         usage = getattr(result, "token_usage", None)
         usage_dict = dict(usage) if usage else None

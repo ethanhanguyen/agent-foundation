@@ -56,6 +56,12 @@
 
 - Model + temperature: `AF_LLM_MODEL` / `AF_LLM_TEMPERATURE` (settings), or
   per-agent `"llm"` in agent jsonc for cost routing.
+- **JSON crews and the LLM**: `load_crew()` agents default to CrewAI's own
+  model, not `AF_LLM_MODEL`. Call `wire_crew_llm(crew)` right after
+  `load_crew()` (the CLI's `run-crew` does this for you) to point every agent
+  at central settings — with an optional `tier="fast"|"strong"`.
+- **Gateway keys**: in gateway mode `build_llm()` passes `AI_GATEWAY_API_KEY`
+  explicitly so the OpenAI-compatible client needs no `OPENAI_API_KEY`.
 - Tools: agent jsonc `"tools": ["custom:<name>", "SerperDevTool", ...]`.
 - MCP servers: `mcp/servers.jsonc` catalog; agents opt in via `mcps=[...]`.
 - Defaults for `{placeholder}` inputs: crew.jsonc `"inputs"` block.

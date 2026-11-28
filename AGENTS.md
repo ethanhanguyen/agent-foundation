@@ -18,6 +18,12 @@ here must follow these rules. Read `docs/PATTERNS.md` first for architecture,
 **Tool vs MCP:** custom `BaseTool` only for app-specific logic. Known external
 systems (GitHub, Slack, Postgres, browser, search) → MCP from `mcp/servers.jsonc`.
 
+**`custom:<name>` in JSON crews resolves to `<crew_dir>/tools/<name>.py`** —
+CrewAI's loader executes that file directly and never consults the central
+registry. Keep implementations in the repo-root `tools/` (single source of
+truth, registered + coverage-checked) and add a thin crew-local adapter that
+re-exports the class. See agent-marketing-speedai for the working pattern.
+
 ## Hard rules
 
 1. **No magic numbers or hardcoded values.** Every tunable lives in

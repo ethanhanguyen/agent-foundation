@@ -58,4 +58,26 @@ def build_llm(
         )
     if settings.llm_api_key:
         kwargs["api_key"] = settings.llm_api_key
+    elif settings.llm_base_url and not is_openrouter_native:
+        # Gateway mode: CrewAI's custom_openai client looks for OPENAI_API_KEY by
+        # default. Feed it the gateway key explicitly so one env var is enough.
+        import os
+
+        gateway_key = os.environ.get("AI_GATEWAY_API_KEY")
+        if gateway_key:
+            kwargs["api_key"] = gateway_key
     return LLM(model=resolved_model, **kwargs)  # type: ignore[arg-type]
+
+
+def wire_crew_llm(crew: object, tier: str | None = None) -> None:
+    """Point every agent in a loaded JSON crew at the settings-configured LLM.
+
+    JSON crew configs predate the AF_LLM_MODEL setting: agents without an
+    explicit "llm" fall back to CrewAI's own default model. Call this right
+    after load_crew() so the crew honors central config (and cost tiers).
+    """
+    llm = build_llm(tier=tier)
+    agents = list(getattr(crew, "agents", None) or [])
+    for agent in agents:
+        agent.llm = llm
+    log.info("crew_llm_wired", agents=len(agents), tier=tier or "default")

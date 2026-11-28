@@ -75,6 +75,25 @@ def test_build_llm_passes_gateway_settings(monkeypatch: pytest.MonkeyPatch) -> N
         get_settings.cache_clear()
 
 
+def test_gateway_mode_passes_gateway_key_without_af_override(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """No AF_LLM_API_KEY: gateway mode must pick up AI_GATEWAY_API_KEY itself."""
+    from foundation import llm as llm_module
+    from foundation.settings import get_settings
+
+    monkeypatch.setenv("AF_LLM_MODEL", "openai/zai/glm-5.3-flash")
+    monkeypatch.setenv("AF_LLM_BASE_URL", "https://ai-gateway.vercel.sh/v1")
+    monkeypatch.delenv("AF_LLM_API_KEY", raising=False)
+    monkeypatch.setenv("AI_GATEWAY_API_KEY", "vck-test")
+    get_settings.cache_clear()
+    try:
+        llm = llm_module.build_llm()
+        assert llm.api_key == "vck-test"
+    finally:
+        get_settings.cache_clear()
+
+
 def test_build_llm_openrouter_native_ignores_base_url(monkeypatch: pytest.MonkeyPatch) -> None:
     from foundation import llm as llm_module
     from foundation.settings import get_settings
@@ -90,3 +109,32 @@ def test_build_llm_openrouter_native_ignores_base_url(monkeypatch: pytest.Monkey
         assert llm.base_url == "https://openrouter.ai/api/v1"
     finally:
         get_settings.cache_clear()
+
+
+def test_build_llm_rejects_unknown_tier() -> None:
+    from foundation.llm import build_llm
+
+    with pytest.raises(ValueError):
+        build_llm(tier="bogus")
+
+
+def test_wire_crew_llm_points_agents_at_settings_llm() -> None:
+    from foundation.llm import wire_crew_llm
+
+    class _Agent:
+        llm = None
+
+    class _Crew:
+        agents: list = [_Agent(), _Agent()]  # noqa: RUF012 — test stub, never mutated
+
+    crew = _Crew()
+    wire_crew_llm(crew)
+    assert all(agent.llm is not None for agent in crew.agents)
+    assert crew.agents[0].llm is crew.agents[1].llm  # one shared instance
+
+
+def test_wire_crew_llm_rejects_unknown_tier() -> None:
+    from foundation.llm import wire_crew_llm
+
+    with pytest.raises(ValueError):
+        wire_crew_llm(object(), tier="bogus")
