@@ -24,7 +24,7 @@ copy. A builder picks a row, copies the scaffold, edits — no design from scrat
 | 17 | Staged multi-crew pipeline | crews chained by contracts in one flow | `flows/pipeline.py` + `foundation/state.py` | crew output parsed into a Pydantic contract per stage |
 | 18 | Bounded regeneration (quality gate) | `@router` + verdict-as-context retries | `flows/_template_flow.py::regenerate` | retry prompt carries the failure verdict; escalate at cap |
 | 19 | Durable scratch state for flows | generic store tool | `tools/store.py` | namespaced keys, `store_set/get/list` helpers |
-| 20 | Objective-driven loop (cycle steering) | goal contracts + steer router | `foundation/state.py` (`Goal`, `GoalStatus`) + agent-marketing-engine `flows/engine_flow.py` | analyst scores goals → cycle verdict → next cycle steered; strategy changes stay human-owned |
+| 20 | Objective-driven loop (cycle steering) | goal contracts + steer router | `foundation/state.py` (`Goal`, `GoalStatus`) | analyst scores goals → cycle verdict → next cycle steered; strategy changes stay human-owned. Live exemplar: the marketing engine repo's engine flow |
 
 ## Adding a new scenario
 
