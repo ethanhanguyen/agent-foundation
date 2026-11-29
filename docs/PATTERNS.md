@@ -6,6 +6,12 @@
 **Context** capabilities shape what agents *know*: Skills (markdown procedures,
 `skills=[]`) and Knowledge (RAG sources, `knowledge_sources=[]`).
 
+**Skills are directories** — `skills/<name>/SKILL.md` with front-matter
+(`name`, `description`) and a markdown body. Agents receive a search path
+(`"skills": ["skills"]`) and discover skills from it; skill *content* activates
+on demand. Company/app-specific skill packs can be attached post-load (see
+agent-marketing-engine's `wire_company_pack`).
+
 ## Escalation ladder (cheapest thing that works)
 
 1. **`build_llm().call(prompt)`** — single-shot transforms, classification,
@@ -46,7 +52,13 @@
 - **Bounded regeneration** — when generated output must pass a quality bar,
   route: pass → next stage; fail & attempts < cap → retry with the verdict as
   corrective context; fail at cap → flag for a human. Never unbounded loops.
-  See `docs/SCENARIOS.md` row 18.
+  This gates *items*. See `docs/SCENARIOS.md` row 18.
+- **Goal steering gates *cycles*** — a loop with business objectives needs a
+  second, higher-level gate: compare cycle outcomes to declared goals
+  (`Goal`/`GoalStatus` reference models in `foundation/state.py`), branch on
+  the cycle verdict (on_track → continue; needs_adjustment → steer the next
+  cycle's plan; insufficient_data → fix measurement first), and keep strategy
+  changes human-owned. See `docs/SCENARIOS.md` row 20.
 - **Cost tiers** — `build_llm(tier="fast")` for volume steps, `tier="strong"`
   for judgment steps (settings-driven; falls back to `AF_LLM_MODEL`).
 - **Cancellation** — long steps call `ensure_not_cancelled(run_id)`; the admin

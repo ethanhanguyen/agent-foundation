@@ -1,6 +1,6 @@
 ---
 name: _template_skill
-description: Copy-me template for skills (markdown procedures injected via skills=[]).
+description: Copy-me template for skills (CrewAI skill directories — agents point at the parent skills/ search path).
 ---
 
 # <Skill name>
