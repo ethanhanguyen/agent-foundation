@@ -22,7 +22,7 @@ log = structlog.get_logger(__name__)
 _RESEARCH_CREW = Path(__file__).parent.parent / "crews" / "research_crew" / "crew.jsonc"
 
 
-@persist
+@persist()
 class ResearchPipeline(Flow[PipelineState]):
     @start()
     def prepare(self) -> dict[str, str]:

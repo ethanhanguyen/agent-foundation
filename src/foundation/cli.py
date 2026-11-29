@@ -98,6 +98,7 @@ def cmd_run_flow(args: argparse.Namespace) -> int:
         log.error("flow_load_failed", path=str(flow_path))
         return 1
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module  # CrewAI re-imports the module by name; keep the same object
     spec.loader.exec_module(module)
 
     flow_class = None

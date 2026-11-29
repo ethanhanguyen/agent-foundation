@@ -23,7 +23,7 @@ from foundation.state import TemplateFlowState
 log = structlog.get_logger(__name__)
 
 
-@persist
+@persist()
 class TemplateFlow(Flow[TemplateFlowState]):
     @start()
     def collect_topic(self) -> str:

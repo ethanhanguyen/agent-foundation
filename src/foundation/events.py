@@ -253,6 +253,18 @@ class EventRecorder:
             ).fetchall()
         return [dict(r) for r in rows]
 
+    def list_events(self, run_id: str | None = None, limit: int = 60) -> list[dict[str, Any]]:
+        if run_id:
+            rows = self._conn.execute(
+                "SELECT * FROM events WHERE run_id=? ORDER BY created_at DESC LIMIT ?",
+                (run_id, limit),
+            ).fetchall()
+        else:
+            rows = self._conn.execute(
+                "SELECT * FROM events ORDER BY created_at DESC LIMIT ?", (limit,)
+            ).fetchall()
+        return [dict(r) for r in rows]
+
     def list_approvals(self, status: str | None = None) -> list[dict[str, Any]]:
         if status:
             rows = self._conn.execute(
