@@ -5,6 +5,10 @@ A production-grade foundation for building real-world applications on
 flows, typed tools, MCP integrations, observability, and an admin console.
 Wired, validated, and logged from the first commit.
 
+![agent-foundation demo](demo.gif)
+
+*`foundation validate` proving the wiring before kickoff · the full offline test suite passing*
+
 ## Why
 
 Starting a CrewAI project usually means re-solving the same problems: where do
@@ -49,24 +53,18 @@ All of this is one code path (`src/foundation/llm.py`) verified by
 
 ## Architecture
 
-```
-                    ┌────────────────────────────────────────────┐
- inputs ───────────►│  Flows (control: state, routing, persist)  │
-                    │        │  embeds                           │
-                    │        ▼                                   │
-                    │  Crews (autonomy: roles, tasks, tools)     │
-                    └───────┬──────────────┬─────────────────────┘
-                            │              │
-                 ┌──────────▼───┐   ┌──────▼──────────┐
-                 │ Tools (typed)│   │ MCP servers     │
-                 │ registry     │   │ catalog config  │
-                 └──────┬───────┘   └──────┬──────────┘
-                        │                  │
-        every boundary: Pydantic in/out · guardrails · ToolFailure
-                        │
-  kickoff ──► OTel spans ──► Jaeger / Langfuse / Datadog (one env var)
-        └──► event bus ──► SQLite (runs, failures, approvals) ──► Admin UI
-        └──► structlog JSON ──► stdout → cloud log drain
+```mermaid
+flowchart LR
+    IN([inputs]) --> F["Flows<br/>control: state · routing · persistence"]
+    F -- embeds --> C["Crews<br/>autonomy: roles · tasks · tools"]
+    C --> T["Tools<br/>typed registry"]
+    C -. catalog config .-> M["MCP servers<br/>+ healthcheck"]
+    T -.-> B[/"every boundary:<br/>Pydantic in/out · guardrails · ToolFailure"/]
+    M -.-> B
+    K([kickoff]) --> O["OTel spans → Jaeger / Langfuse / Datadog<br/>(one env var)"]
+    K --> E[("event bus → SQLite<br/>runs · failures · approvals")]
+    E --> A["Admin UI"]
+    K --> S["structlog JSON<br/>→ stdout → cloud log drain"]
 ```
 
 ## Layout
@@ -119,7 +117,7 @@ reverse proxy in front of the admin API. Details: [docs/MONITORING.md](docs/MONI
 ## Development
 
 ```bash
-uv run pytest                    # 41 offline tests
+uv run pytest                    # 45 offline tests
 uv run ruff check src tools admin tests
 uv run mypy src
 ```
