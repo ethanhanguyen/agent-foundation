@@ -1,5 +1,7 @@
 # agent-foundation
 
+[![CI](https://github.com/ethanhanguyen/agent-foundation/actions/workflows/ci.yml/badge.svg)](https://github.com/ethanhanguyen/agent-foundation/actions/workflows/ci.yml)
+
 A production-grade foundation for building real-world applications on
 [CrewAI](https://github.com/crewAIInc/crewAI) — multi-agent crews, event-driven
 flows, typed tools, MCP integrations, observability, and an admin console.
