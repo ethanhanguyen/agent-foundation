@@ -26,13 +26,12 @@ log = get_logger(__name__)
 _UI_PATH = "admin/ui/index.html"
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 
-# Retry mapping: recorded run name → launchable path (flows keep class names,
-# crews are keyed by directory). Unknown names are rejected, never guessed.
+# Retry mapping: recorded run name → launchable path. Only flows that exist in
+# THIS repo are listed; the marketing engine's flows live in that repo and are
+# not launchable from here. Unknown names are rejected, never guessed.
 _FLOW_PATHS = {
-    "BuildFlow": "flows/build_flow.py",
-    "EngineFlow": "flows/engine_flow.py",
-    "IntakeFlow": "flows/intake_flow.py",
     "TemplateFlow": "flows/_template_flow.py",
+    "ResearchPipeline": "flows/pipeline.py",
 }
 
 
@@ -74,7 +73,7 @@ def _spawn(kind: str, path: str, inputs: dict[str, Any]) -> dict[str, Any]:
     log_path = _REPO_ROOT / "data" / f"kickoff-{kind}-{stamp}.log"
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with log_path.open("ab") as handle:
-        subprocess.Popen(  # noqa: S603 - argv list, validated path, loopback-only API
+        subprocess.Popen(
             command, cwd=_REPO_ROOT, stdout=handle, stderr=handle,
             start_new_session=True,
         )

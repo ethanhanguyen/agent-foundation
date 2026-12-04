@@ -43,6 +43,14 @@ class Settings(BaseSettings):
     llm_api_key: str | None = None
     agent_max_iter: int = 10
 
+    # Runtime governance (see foundation/governance.py)
+    permissions_mode: str = "grants"  # off | grants (enforce where declared) | strict (deny-by-default)
+    max_tool_calls: int = 50          # per-run tool-call ceiling; 0 disables
+    max_run_seconds: int = 0          # per-run wall-clock ceiling; 0 disables
+    tool_repeat_limit: int = 3        # identical (tool, args) calls in a row before loop-break
+    breaker_threshold: int = 3        # consecutive failures before a tool's circuit opens
+    flow_approval_required: bool = False  # template flow blocks on the admin approval queue
+
     # Reliability
     http_timeout_seconds: float = 30.0
     retry_attempts: int = 3

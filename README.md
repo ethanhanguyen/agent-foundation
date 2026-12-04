@@ -21,6 +21,15 @@ application, not the scaffolding.
   `.env.example` kept in sync by a test. Zero magic numbers.
 - **Fail-fast** — `foundation validate` proves env keys, crew configs, tool
   wiring, MCP reachability, and storage *before* any kickoff.
+- **Governed at runtime** — every tool call passes a governance checkpoint:
+  capability-scoped permissions (`AF_PERMISSIONS_MODE`), per-run budgets
+  (`AF_MAX_TOOL_CALLS`, `AF_MAX_RUN_SECONDS`), loop detection on identical
+  (tool, args) calls, and a per-tool circuit breaker. Denials, breaks, and
+  budget stops are recorded events — an agent cannot loop forever, and a
+  poisoned tool call cannot exceed its grants.
+- **Durable and resumable** — flows persist per-step state; a dead run resumes
+  with `foundation resume-flow <path> --state-id <uuid>` (list points with
+  `foundation flow-states`). Death mid-run is a test, not a claim.
 - **Nothing silent** — structured JSON logs with `run_id`/`trace_id` on every
   line; tool failures recorded as data; admin kill-switch and approval gates.
 - **Provider-agnostic** — OpenAI, Anthropic, OpenRouter, Vercel AI Gateway,
@@ -117,7 +126,7 @@ reverse proxy in front of the admin API. Details: [docs/MONITORING.md](docs/MONI
 ## Development
 
 ```bash
-uv run pytest                    # 45 offline tests
+uv run pytest                    # 69 offline tests — governance, durability, injection scenarios
 uv run ruff check src tools admin tests
 uv run mypy src
 ```

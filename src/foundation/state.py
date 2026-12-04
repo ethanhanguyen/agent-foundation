@@ -61,6 +61,7 @@ class TemplateFlowState(BaseModel):
     summary: str = ""
     quality: str = "unknown"  # high | low — router reads this
     approved: bool | None = None
+    regenerate_attempts: int = 0  # bounded regeneration: quality retry cap
 
 
 class PipelineState(BaseModel):

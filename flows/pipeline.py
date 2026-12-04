@@ -34,7 +34,16 @@ class ResearchPipeline(Flow[PipelineState]):
     def run_research_crew(self, inputs: dict[str, str]) -> str:
         from crewai.project import load_crew
 
+        from foundation.governance import govern_crew
+
         crew, default_inputs = load_crew(_RESEARCH_CREW)
+        gov = govern_crew(crew, crew_path=_RESEARCH_CREW, run_id=self.state.id)
+        log.info(
+            "pipeline_crew_governed",
+            agents=gov["agents"],
+            tools_governed=gov["tools_governed"],
+            tools_denied=gov["tools_denied"],
+        )
         result = crew.kickoff(inputs={**default_inputs, **inputs})
         self.state.crew_report = str(getattr(result, "raw", result))
         log.info("pipeline_crew_done", chars=len(self.state.crew_report))

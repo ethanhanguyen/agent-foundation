@@ -18,7 +18,13 @@ that file by `tests/test_docs_sync.py` — if you add a setting, add a row.
 | `AF_LLM_TEMPERATURE` | float | `0.7` | Default sampling temperature |
 | `AF_LLM_BASE_URL` | str \| null | — | OpenAI-compatible gateway endpoint (Vercel AI Gateway, LiteLLM proxy, Ollama, vLLM) |
 | `AF_LLM_API_KEY` | str \| null | — | Explicit key override; else provider env var is used |
-| `AF_AGENT_MAX_ITER` | int | `10` | Max tool-use iterations per agent |
+| `AF_AGENT_MAX_ITER` | int | `10` | Max tool-use iterations per agent (wired into every governed agent at load) |
+| `AF_PERMISSIONS_MODE` | str | `grants` | Tool-permission enforcement: `off` \| `grants` (enforce where `tool_permissions` declared in agent settings) \| `strict` (deny-by-default for scoped tools) |
+| `AF_MAX_TOOL_CALLS` | int | `50` | Per-run tool-call ceiling; 0 disables |
+| `AF_MAX_RUN_SECONDS` | int | `0` | Per-run wall-clock ceiling for tool activity; 0 disables |
+| `AF_TOOL_REPEAT_LIMIT` | int | `3` | Identical (tool, args) calls in a row before the loop breaker fires |
+| `AF_BREAKER_THRESHOLD` | int | `3` | Consecutive tool failures before that tool's circuit opens |
+| `AF_FLOW_APPROVAL_REQUIRED` | bool | `false` | Template flow blocks on the admin approval queue before its final step |
 | `AF_HTTP_TIMEOUT_SECONDS` | float | `30.0` | Timeout for all outbound HTTP |
 | `AF_RETRY_ATTEMPTS` | int | `3` | Retry attempts for transport errors and 429/5xx |
 | `AF_RETRY_BACKOFF_SECONDS` | float | `1.0` | Base backoff (linear: attempt × value) |
